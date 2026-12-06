@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jude Omoja — Software Developer</title>
+<meta name="description" content="Jude Omoja is a software developer in Abuja, Nigeria, building backend systems and full-stack web apps in Go and Python." />
+<meta property="og:title" content="Jude Omoja — Software Developer" />
+<meta property="og:description" content="Backend systems and full-stack web apps in Go & Python. Based in Abuja, Nigeria." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='bold' fill='%2322d3ee' text-anchor='middle'%3EJO%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #070b12;
+    --bg-soft: #0b1120;
+    --card: #0d1526;
+    --card-hover: #101b30;
+    --line: rgba(148, 163, 184, 0.14);
+    --line-strong: rgba(148, 163, 184, 0.28);
+    --text: #e6edf6;
+    --muted: #94a3b8;
+    --faint: #64748b;
+    --cyan: #22d3ee;
+    --violet: #8b5cf6;
+    --green: #34d399;
+    --gradient: linear-gradient(120deg, #22d3ee 0%, #8b5cf6 100%);
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --maxw: 1120px;
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: rgba(34, 211, 238, 0.25); color: #fff; }
+
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; }
+
+  .container {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Background decoration ---------- */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 30%, transparent 75%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+  .glow-cyan {
+    width: 520px; height: 520px;
+    top: -220px; left: -140px;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.22), transparent 65%);
+  }
+  .glow-violet {
+    width: 560px; height: 560px;
+    top: -180px; right: -180px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 65%);
+  }
+
+  main, header, footer { position: relative; z-index: 1; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(7, 11, 18, 0.72);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .logo {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    border-radius: 9px;
+    background: var(--gradient);
+    display: inline-grid;
+    place-items: center;
+    color: #041019;
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .logo span { color: var(--text); }
+  .logo .logo-dot { color: var(--cyan); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--text); background: rgba(148, 163, 184, 0.08); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 11px 20px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--gradient);
+    color: #06121a;
+    box-shadow: 0 8px 24px -8px rgba(34, 211, 238, 0.45);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px -8px rgba(139, 92, 246, 0.55); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--line-strong);
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+  .nav .btn { padding: 9px 16px; }
+  .nav-cta { display: inline-flex; }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+    width: 40px; height: 40px;
+    cursor: pointer;
+    color: var(--text);
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: clamp(64px, 10vw, 128px) 0 clamp(72px, 9vw, 120px);
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: clamp(40px, 6vw, 80px);
+    align-items: center;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    color: var(--cyan);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding: 7px 14px;
+    border: 1px solid rgba(34, 211, 238, 0.25);
+    border-radius: 999px;
+    background: rgba(34, 211, 238, 0.06);
+  }
+  .eyebrow .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5);
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45); }
+    70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+  }
+  .hero h1 {
+    font-size: clamp(2.3rem, 5.2vw, 3.9rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    margin-bottom: 24px;
+  }
+  .grad-text {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: clamp(1rem, 1.4vw, 1.12rem);
+    max-width: 52ch;
+    margin-bottom: 36px;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 600; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  /* Terminal card */
+  .terminal {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(16, 27, 48, 0.9), rgba(10, 16, 30, 0.9));
+    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255,255,255,0.02) inset;
+    overflow: hidden;
+    transform: perspective(1200px) rotateY(-4deg) rotateX(2deg);
+    transition: transform 0.5s ease;
+  }
+  .terminal:hover { transform: perspective(1200px) rotateY(0deg) rotateX(0deg); }
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .terminal-bar i {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    display: block;
+  }
+  .terminal-bar i:nth-child(1) { background: #ff5f57; }
+  .terminal-bar i:nth-child(2) { background: #febc2e; }
+  .terminal-bar i:nth-child(3) { background: #28c840; }
+  .terminal-title {
+    margin-left: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--faint);
+  }
+  .terminal-body {
+    padding: 22px 22px 26px;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    line-height: 1.85;
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+  .t-prompt { color: var(--green); }
+  .t-cmd { color: var(--text); }
+  .t-key { color: var(--cyan); }
+  .t-str { color: #c4b5fd; }
+  .t-punc { color: var(--faint); }
+  .t-dim { color: var(--faint); }
+  .cursor {
+    display: inline-block;
+    width: 8px; height: 15px;
+    background: var(--cyan);
+    vertical-align: -2px;
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---------- Sections ---------- */
+  section { padding: clamp(64px, 8vw, 110px) 0; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-bottom: 14px;
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--cyan);
+  }
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    letter-spacing: -0.025em;
+    font-weight: 750;
+  }
+  .section-lead {
+    color: var(--muted);
+    max-width: 62ch;
+    margin-bottom: 48px;
+  }
+  .rule {
+    height: 1px;
+    background: linear-gradient(90deg, var(--line), transparent);
+    margin-top: 16px;
+    margin-bottom: 40px;
+  }
+
+  /* ---------- About ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  .about-text p { color: var(--muted); margin-bottom: 18px; }
+  .about-text p strong { color: var(--text); font-weight: 600; }
+  .facts {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+    overflow: hidden;
+  }
+  .fact {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 20px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .fact:last-child { border-bottom: none; }
+  .fact dt { color: var(--faint); font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; align-self: center; }
+  .fact dd { color: var(--text); text-align: right; }
+  .fact dd a { color: var(--cyan); border-bottom: 1px dashed rgba(34,211,238,0.4); }
+  .fact dd a:hover { border-bottom-style: solid; }
+
+  /* ---------- Skills ---------- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .skill-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    padding: 24px 22px;
+    transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+  }
+  .skill-card:hover { border-color: rgba(34, 211, 238, 0.35); transform: translateY(-3px); background: var(--card-hover); }
+  .skill-card h3 {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .skill-card h3 svg { width: 15px; height: 15px; stroke: var(--cyan); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text);
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid var(--line);
+    padding: 5px 11px;
+    border-radius: 7px;
+  }
+  .chip:hover { border-color: var(--line-strong); }
+
+  /* ---------- Projects ---------- */
+  .featured {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .project {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .project::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: var(--gradient);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .project:hover {
+    border-color: rgba(139, 92, 246, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.7);
+  }
+  .project:hover::before { opacity: 1; }
+  .project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .folder { color: var(--cyan); }
+  .folder svg { width: 30px; height: 30px; stroke: var(--cyan); }
+  .project-links { display: flex; gap: 14px; }
+  .project-links a { color: var(--faint); transition: color 0.2s ease, transform 0.2s ease; }
+  .project-links a:hover { color: var(--cyan); transform: translateY(-2px); }
+  .project-links svg { width: 19px; height: 19px; stroke: currentColor; }
+  .project h3 { font-size: 1.22rem; letter-spacing: -0.015em; font-weight: 700; }
+  .project h3 .fork-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 2px 7px;
+    margin-left: 8px;
+    vertical-align: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .project p { color: var(--muted); font-size: 0.94rem; flex: 1; }
+  .project .chips { margin-top: 4px; }
+  .project .chip { font-size: 0.72rem; padding: 4px 9px; color: var(--muted); }
+  .project.wide { grid-column: 1 / -1; }
+  .project-meta {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--faint);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .lang-dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    background: var(--cyan);
+  }
+
+  /* More projects list */
+  .more-list {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-soft);
+  }
+  .more-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 18px;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.2s ease, padding-left 0.2s ease;
+  }
+  .more-item:last-child { border-bottom: none; }
+  .more-item:hover { background: rgba(148, 163, 184, 0.05); padding-left: 30px; }
+  .more-item:hover .more-name { color: var(--cyan); }
+  .more-name { font-weight: 600; font-size: 0.97rem; transition: color 0.2s ease; }
+  .more-desc { grid-column: 1; font-size: 0.86rem; color: var(--muted); margin-top: -10px; }
+  .more-lang {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--faint);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .more-arrow { color: var(--faint); }
+  .more-arrow svg { width: 16px; height: 16px; stroke: currentColor; }
+  .more-item:hover .more-arrow { color: var(--cyan); }
+  .gh-note {
+    margin-top: 22px;
+    font-size: 0.9rem;
+    color: var(--faint);
+  }
+  .gh-note a { color: var(--cyan); border-bottom: 1px dashed rgba(34,211,238,0.4); }
+  .gh-note a:hover { border-bottom-style: solid; }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background:
+      radial-gradient(ellipse 80% 120% at 50% 0%, rgba(139, 92, 246, 0.12), transparent 60%),
+      radial-gradient(ellipse 60% 100% at 80% 100%, rgba(34, 211, 238, 0.08), transparent 60%),
+      var(--bg-soft);
+    padding: clamp(48px, 7vw, 84px) clamp(24px, 5vw, 72px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact .section-num { display: block; margin-bottom: 16px; }
+  .contact h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); margin-bottom: 16px; }
+  .br-wide { display: inline; }
+  .nowrap { white-space: nowrap; }
+  @media (min-width: 700px) { .br-wide { display: block; } }
+  .contact p { color: var(--muted); max-width: 54ch; margin: 0 auto 36px; }
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+  }
+  .btn-lg { padding: 14px 26px; font-size: 0.98rem; }
+  .btn svg { width: 17px; height: 17px; stroke: currentColor; }
+  .copy-flash {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--green);
+    margin-top: 18px;
+    height: 18px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .copy-flash.show { opacity: 1; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 36px 0 44px;
+    border-top: 1px solid var(--line);
+    margin-top: 40px;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-inner p { font-size: 0.85rem; color: var(--faint); }
+  .footer-inner p .mono { font-family: var(--font-mono); }
+  .socials { display: flex; gap: 10px; }
+  .socials a {
+    width: 38px; height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .socials a:hover { color: var(--cyan); border-color: rgba(34,211,238,0.4); transform: translateY(-2px); }
+  .socials svg { width: 17px; height: 17px; fill: currentColor; }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.6, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1);
+    transition-delay: var(--d, 0s);
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; }
+    .terminal { transform: none; max-width: 560px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .featured { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .menu-toggle { display: inline-flex; }
+    .nav.open .nav-links {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      position: absolute;
+      top: 68px; left: 0; right: 0;
+      background: rgba(7, 11, 18, 0.97);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 24px 20px;
+      gap: 4px;
+    }
+    .nav.open .nav-links a { padding: 12px 10px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .more-item { grid-template-columns: 1fr auto; }
+    .more-lang { display: none; }
+    .footer-inner { justify-content: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="glow glow-cyan" aria-hidden="true"></div>
+<div class="glow glow-violet" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo" aria-label="Jude Omoja — home">
+      <span class="logo-mark">JO</span><span>jude<span class="logo-dot">.</span>omoja</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="mailto:judeomoja16@gmail.com" class="btn btn-primary nav-cta">Get in touch</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero container" aria-label="Introduction">
+    <div class="reveal">
+      <span class="eyebrow"><span class="dot"></span>Available for opportunities</span>
+      <h1>Hi, I'm Jude.<br>I build <span class="grad-text">backends</span> &amp; web apps that work.</h1>
+      <p class="hero-sub">
+        Software developer based in <strong>Abuja, Nigeria</strong>. I design and ship
+        APIs, tools and full-stack applications — mostly in <strong>Go</strong> and
+        <strong>Python</strong>, with <strong>React &amp; TypeScript</strong> on the front.
+        From a Flask + Stripe billing API to a Go-powered job tracker.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">
+          View my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="https://github.com/techwipper" target="_blank" rel="noopener" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.95.13 2.87.39 2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal" style="--d: 0.15s">
+      <div class="terminal" aria-hidden="true">
+        <div class="terminal-bar">
+          <i></i><i></i><i></i>
+          <span class="terminal-title">jude@abuja — zsh</span>
+        </div>
+        <div class="terminal-body"><span class="t-prompt">➜ ~</span> <span class="t-cmd">whoami</span>
+<span class="t-dim">jude_omoja</span>
+
+<span class="t-prompt">➜ ~</span> <span class="t-cmd">cat profile.json</span>
+<span class="t-punc">{</span>
+  <span class="t-key">"role"</span><span class="t-punc">:</span> <span class="t-str">"software developer"</span><span class="t-punc">,</span>
+  <span class="t-key">"location"</span><span class="t-punc">:</span> <span class="t-str">"Abuja, Nigeria"</span><span class="t-punc">,</span>
+  <span class="t-key">"languages"</span><span class="t-punc">:</span> <span class="t-punc">[</span><span class="t-str">"Go"</span><span class="t-punc">,</span> <span class="t-str">"Python"</span><span class="t-punc">,</span> <span class="t-str">"TypeScript"</span><span class="t-punc">],</span>
+  <span class="t-key">"currently_building"</span><span class="t-punc">:</span> <span class="t-str">"Community Billing API"</span><span class="t-punc">,</span>
+  <span class="t-key">"open_to"</span><span class="t-punc">:</span> <span class="t-str">"software engineering roles"</span>
+<span class="t-punc">}</span>
+
+<span class="t-prompt">➜ ~</span> <span class="cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="container">
+    <div class="reveal">
+      <div class="section-head">
+        <span class="section-num">01.</span>
+        <h2>About me</h2>
+      </div>
+      <div class="rule"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm a software developer from Abuja, Nigeria. I build software end to end —
+          <strong>REST APIs, databases, command-line tools and the interfaces on top of them</strong>.
+          My favourite part of the job is taking a messy real-world problem and turning it into
+          something clean, reliable and easy to use.
+        </p>
+        <p>
+          I work mostly in <strong>Go and Python</strong>. On the backend that means Flask and
+          SQLAlchemy over PostgreSQL or SQLite, or Go's <span style="font-family: var(--font-mono); font-size: 0.9em;">net/http</span>
+          when I want something lean and fast. For payments I've integrated <strong>Stripe PaymentIntents
+          and webhooks</strong>; for frontends I reach for <strong>React, TypeScript and Vite</strong>.
+        </p>
+        <p>
+          Before writing code I studied Political Science — which gave me a bias toward understanding
+          systems and the people inside them. It shows up in how I build: I care about who uses the
+          product and what they actually need, not just which framework is in fashion.
+        </p>
+        <p>
+          Right now I'm sharpening my backend and systems skills, shipping projects consistently on
+          GitHub, and looking for a team where I can build, learn and contribute.
+        </p>
+      </div>
+      <aside class="facts reveal" style="--d: 0.12s" aria-label="Quick facts">
+        <dl style="margin:0">
+          <div class="fact"><dt>Role</dt><dd>Software Developer</dd></div>
+          <div class="fact"><dt>Location</dt><dd>Abuja, Nigeria</dd></div>
+          <div class="fact"><dt>Focus</dt><dd>Backend &amp; full-stack</dd></div>
+          <div class="fact"><dt>Languages</dt><dd>Go · Python · TypeScript</dd></div>
+          <div class="fact"><dt>Email</dt><dd><a href="mailto:judeomoja16@gmail.com">judeomoja16@gmail.com</a></dd></div>
+          <div class="fact"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jude-omoja-80307727a/" target="_blank" rel="noopener">jude-omoja</a></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills" class="container">
+    <div class="reveal">
+      <div class="section-head">
+        <span class="section-num">02.</span>
+        <h2>Skills &amp; tools</h2>
+      </div>
+      <p class="section-lead">The technologies I use to take products from idea to working software.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Languages
+        </h3>
+        <div class="chips">
+          <span class="chip">Go</span>
+          <span class="chip">Python</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">SQL</span>
+          <span class="chip">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" style="--d: 0.08s">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          Backend
+        </h3>
+        <div class="chips">
+          <span class="chip">Flask</span>
+          <span class="chip">SQLAlchemy</span>
+          <span class="chip">net/http</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">SQLite</span>
+          <span class="chip">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" style="--d: 0.16s">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          Frontend
+        </h3>
+        <div class="chips">
+          <span class="chip">React</span>
+          <span class="chip">Vite</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">Responsive UI</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" style="--d: 0.24s">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4L14 12l-2-2 2.7-3.7z"/></svg>
+          Tools &amp; Other
+        </h3>
+        <div class="chips">
+          <span class="chip">Git &amp; GitHub</span>
+          <span class="chip">Stripe API</span>
+          <span class="chip">CLI tooling</span>
+          <span class="chip">Linux</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects" class="container">
+    <div class="reveal">
+      <div class="section-head">
+        <span class="section-num">03.</span>
+        <h2>Projects</h2>
+      </div>
+      <p class="section-lead">A selection of things I've designed and built. Everything here lives on my GitHub.</p>
+    </div>
+
+    <div class="featured">
+      <article class="project reveal">
+        <div class="project-top">
+          <span class="folder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <div class="project-links">
+            <a href="https://github.com/techwipper/Community-Billing" target="_blank" rel="noopener" aria-label="Community Billing on GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.95.13 2.87.39 2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>Community Billing</h3>
+        <p>
+          A Flask + SQLAlchemy backend for community water, electricity and security bill payments.
+          Community leaders create a group and share a join code; members pay monthly bills through
+          Stripe PaymentIntents, and signed webhooks keep the database in sync. Built with tested
+          migration workflows (Flask-Migrate) and a CLI for admin accounts.
+        </p>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">Flask</span>
+          <span class="chip">SQLAlchemy</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">Stripe</span>
+        </div>
+      </article>
+
+      <article class="project reveal" style="--d: 0.1s">
+        <div class="project-top">
+          <span class="folder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <div class="project-links">
+            <a href="https://github.com/techwipper/job-Tracker" target="_blank" rel="noopener" aria-label="JobTrack on GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.95.13 2.87.39 2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>JobTrack</h3>
+        <p>
+          A full-stack job application tracker. Organize applications, track deadlines, and score
+          how well your CV matches a job description using keyword matching. A React + TypeScript
+          frontend talking to a REST API written in Go with <span style="font-family:var(--font-mono);font-size:0.9em;">net/http</span>
+          and SQLite — documented with a PRD, API contract and test plan.
+        </p>
+        <div class="chips">
+          <span class="chip">Go</span>
+          <span class="chip">React</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">SQLite</span>
+          <span class="chip">REST</span>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-top">
+          <span class="folder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <div class="project-links">
+            <a href="https://github.com/techwipper/dog_market_place" target="_blank" rel="noopener" aria-label="dog_market_place on GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.95.13 2.87.39 2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>Dog Marketplace</h3>
+        <p>
+          A marketplace web application built in Python, with templated HTML/CSS pages and
+          JavaScript-driven interactions — my playground for listing flows, front-end templating
+          and connecting a web UI to a Python backend.
+        </p>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">HTML/CSS</span>
+          <span class="chip">JavaScript</span>
+        </div>
+      </article>
+
+      <article class="project reveal" style="--d: 0.1s">
+        <div class="project-top">
+          <span class="folder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <div class="project-links">
+            <a href="https://github.com/techwipper/go-with-chocos" target="_blank" rel="noopener" aria-label="go-with-chocos on GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.95.13 2.87.39 2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>Go with Chocos</h3>
+        <p>
+          A Go web project exploring server-rendered pages with HTML templates and CSS —
+          part of my ongoing practice building web applications with Go's standard tooling.
+        </p>
+        <div class="chips">
+          <span class="chip">Go</span>
+          <span class="chip">HTML/CSS</span>
+          <span class="chip">Web</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="reveal">
+      <h3 style="font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin: 0 0 16px 4px;">More on GitHub</h3>
+      <div class="more-list">
+        <a class="more-item" href="https://github.com/techwipper/Exercism-Solutions-Syncer" target="_blank" rel="noopener">
+          <span class="more-name">Exercism Solutions Syncer</span>
+          <span class="more-desc">Tooling that keeps my Exercism practice solutions synced to GitHub.</span>
+          <span class="more-lang"><span class="lang-dot"></span>Automation</span>
+          <span class="more-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="more-item" href="https://github.com/techwipper/GitPulse" target="_blank" rel="noopener">
+          <span class="more-name">GitPulse <span style="font-family:var(--font-mono);font-size:0.65rem;font-weight:500;color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:2px 7px;margin-left:6px;vertical-align:2px;text-transform:uppercase;letter-spacing:0.06em;">fork</span></span>
+          <span class="more-desc">Fork of an open-source CLI that automates scheduled Git commits on chosen repositories.</span>
+          <span class="more-lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+          <span class="more-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="more-item" href="https://github.com/techwipper/quad" target="_blank" rel="noopener">
+          <span class="more-name">quad</span>
+          <span class="more-desc">A small experimental repository — snippets and ideas in progress.</span>
+          <span class="more-lang"><span class="lang-dot" style="background:#94a3b8"></span>Experiments</span>
+          <span class="more-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+      </div>
+      <p class="gh-note">Browse everything at <a href="https://github.com/techwipper" target="_blank" rel="noopener">github.com/techwipper</a></p>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="container">
+    <div class="contact reveal">
+      <span class="section-num">04.</span>
+      <h2>Let's build something<br class="br-wide"><span class="nowrap"><span class="grad-text">together</span>.</span></h2>
+      <p>
+        I'm open to software engineering roles, freelance work and collaborations.
+        Whether you have a project in mind or just want to talk shop — my inbox is open.
+      </p>
+      <div class="contact-actions">
+        <a href="mailto:judeomoja16@gmail.com?subject=Hello%20Jude" class="btn btn-primary btn-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          Email me
+        </a>
+        <button class="btn btn-ghost btn-lg" id="copyEmail" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy address
+        </button>
+        <a href="https://www.linkedin.com/in/jude-omoja-80307727a/" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+      <div class="copy-flash" id="copyFlash" role="status">✓ judeomoja16@gmail.com copied to clipboard</div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container footer-inner">
+    <p>© <span id="year">2026</span> Jude Omoja — designed &amp; built from scratch with <span class="mono">HTML, CSS &amp; JS</span>.</p>
+    <div class="socials">
+      <a href="https://github.com/techwipper" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.95.13 2.87.39 2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/jude-omoja-80307727a/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+      </a>
+      <a href="mailto:judeomoja16@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Current year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Nav border on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  const toggle = document.getElementById('menuToggle');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('#navLinks a').forEach(a =>
+    a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    })
+  );
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Copy email
+  const copyBtn = document.getElementById('copyEmail');
+  const flash = document.getElementById('copyFlash');
+  copyBtn.addEventListener('click', async () => {
+    const email = 'judeomoja16@gmail.com';
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    flash.classList.add('show');
+    clearTimeout(window.__copyTimer);
+    window.__copyTimer = setTimeout(() => flash.classList.remove('show'), 2200);
+  });
+</script>
+</body>
+</html>
